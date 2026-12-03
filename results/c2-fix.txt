@@ -1,0 +1,15 @@
+=== 24.3.5.46 24.3.5.46
+   pos_date -> rows: [('2026-01-01',7)]   keeper failed: 0
+   pos_kind -> rows: [('alpha',7)]   (expected kind = alpha)
+   fixed    -> rows: [('2026-01-01','alpha',7)]
+   pos_date error: 
+=== 25.3.14.14 25.3.14.14
+   pos_date -> rows: []   keeper failed: 1
+   pos_kind -> rows: [('n=eu',7)]   (expected kind = alpha)
+   fixed    -> rows: [('2026-01-01','alpha',7)]
+   pos_date error: Code: 38. DB::Exception: Cannot parse date: value is too short: Cannot parse Date from String: while executing
+=== 25.8.33.6 25.8.33.6
+   pos_date -> rows: []   keeper failed: 1
+   pos_kind -> rows: [('n=eu',7)]   (expected kind = alpha)
+   fixed    -> rows: [('2026-01-01','alpha',7)]
+   pos_date error: Code: 38. DB::Exception: Cannot parse date: value is too short: Cannot parse Date from String: while executing

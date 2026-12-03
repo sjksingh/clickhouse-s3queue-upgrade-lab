@@ -1,0 +1,12 @@
+=== 1. on 24.3.5.46: queue + MV, ingest f1 f2
+-- after 1: version 24.3.5.46  rows 2  ids [1,2]  keeper processed: 2
+=== 2. upgrade to 25.3.14.14 WITH the pin (users.d/hive-pin.xml), ingest f3
+   use_hive_partitioning on 25.3.14.14: false
+-- after 2: version 25.3.14.14  rows 3  ids [1,2,3]  keeper processed: 3
+=== 3. roll back to 24.3.5.46, pin STILL in place (image-only rollback)
+   !! server did not start. state: running=false exit=115
+   log: Code: 115. DB::Exception: Setting use_hive_partitioning is neither a builtin setting nor started with the prefix 'SQL_' registered for user-defined settings: while parsing profile 'default' in users c
+   RESULT: rollback FAILED to start (this is the trap)
+=== 4. roll back to 24.3.5.46 with the pin REMOVED in the same change, ingest f4
+-- after 4: version 24.3.5.46  rows 4  ids [1,2,3,4]  keeper processed: 4
+=== expected: step 3 fails with Code 115 (UNKNOWN_SETTING); step 4 ids [1,2,3,4], no duplicates, keeper processed 4

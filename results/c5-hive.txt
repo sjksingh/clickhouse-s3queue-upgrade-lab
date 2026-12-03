@@ -1,0 +1,39 @@
+=== 24.3.5.46 24.3.5.46  use_hive_partitioning: not a setting
+C5 W1 write, column in schema   : OK
+C5 W2 write, column not in schema: OK
+C5 R1 read, explicit schema      : 2026-02-02	7
+C5 R2 read, inferred schema      : c1	Nullable(Date)					 c2	Nullable(Int64)					
+C5 R3 select * inferred          : 2026-02-02	7
+C6 S3Queue loads                 : 2026-02-02	7   (file says 2026-02-02, folder says 2026-01-01)
+=== 24.12.6.70 24.12.6.70  use_hive_partitioning: 0
+C5 W1 write, column in schema   : OK
+C5 W2 write, column not in schema: OK
+C5 W3 W1 with hive off          : OK
+C5 R1 read, explicit schema      : 2026-02-02	7
+C5 R2 read, inferred schema      : c1	Nullable(Date)					 c2	Nullable(Int64)					
+C5 R3 select * inferred          : 2026-02-02	7
+C6 S3Queue loads                 : 2026-02-02	7   (file says 2026-02-02, folder says 2026-01-01)
+=== 25.1.8.25 25.1.8.25  use_hive_partitioning: 1
+C5 W1 write, column in schema   : Received exception from server (version 25.1.8): Code: 20. DB::Exception: Received from localhost:9000. DB::Exception: Number of columns doesn't match (source: 2 and resu
+C5 W2 write, column not in schema: OK
+C5 W3 W1 with hive off          : OK
+C5 R1 read, explicit schema      : Received exception from server (version 25.1.8): Code: 27. DB::Exception: Received from localhost:9000. DB::Exception: Cannot parse input: expected '"' before: '-02-02",7
+C5 R2 read, inferred schema      : c1	Nullable(Date)					 c2	Nullable(Int64)					
+C5 R3 select * inferred          : 2026-02-02	7
+C6 S3Queue loads                 : 2026-02-02	7   (file says 2026-02-02, folder says 2026-01-01)
+=== 25.3.14.14 25.3.14.14  use_hive_partitioning: 1
+C5 W1 write, column in schema   : Received exception from server (version 25.3.14): Code: 20. DB::Exception: Received from localhost:9000. DB::Exception: Number of columns doesn't match (source: 2 and res
+C5 W2 write, column not in schema: OK
+C5 W3 W1 with hive off          : OK
+C5 R1 read, explicit schema      : Received exception from server (version 25.3.14): Code: 27. DB::Exception: Received from localhost:9000. DB::Exception: Cannot parse input: expected '"' before: '-02-02",
+C5 R2 read, inferred schema      : c1	Nullable(Date)					 c2	Nullable(Int64)					
+C5 R3 select * inferred          : 2026-02-02	7
+C6 S3Queue loads                 : 2026-02-02	7   (file says 2026-02-02, folder says 2026-01-01)
+=== 25.8.33.6 25.8.33.6  use_hive_partitioning: 1
+C5 W1 write, column in schema   : OK
+C5 W2 write, column not in schema: Received exception from server (version 25.8.33): Code: 36. DB::Exception: Received from localhost:9000. DB::Exception: All hive partitioning columns must be present in t
+C5 W3 W1 with hive off          : OK
+C5 R1 read, explicit schema      : 2026-01-01	7
+C5 R2 read, inferred schema      : c1	Nullable(Date)					 c2	Nullable(Int64)					 effective_date	LowCardinality(Date)					
+C5 R3 select * inferred          : Received exception from server (version 25.8.33): Code: 27. DB::Exception: Received from localhost:9000. DB::Exception: Cannot parse input: expected ',' before: '\n': (at
+C6 S3Queue loads                 : 2026-02-02	7   (file says 2026-02-02, folder says 2026-01-01)

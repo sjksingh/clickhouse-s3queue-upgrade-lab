@@ -1,0 +1,27 @@
+=== stage 1: create on 24.3.5.46, ingest f1-f3
+-- after stage 1: 24.3.5.46
+   du rows: 3  distinct ids: 3  ids: [1,2,3]
+   do_ rows: 3  distinct ids: 3  ids: [11,12,13]
+   keeper /s3queue/rb-1796267235/u: failed(0) metadata(0) processed(3) processing(0)
+   keeper /s3queue/rb-1796267235/o: failed(0) metadata(0) processed(0) processing(0)
+   tables: do_ du mo mu qo qu
+   errors S3Queue/Keeper in log: n/a (no system.text_log on this version)
+=== stage 2: upgrade to 25.3.14.14 (same volume), ingest f4
+-- after stage 2: 25.3.14.14
+   du rows: 4  distinct ids: 4  ids: [1,2,3,4]
+   do_ rows: 4  distinct ids: 4  ids: [11,12,13,14]
+   keeper /s3queue/rb-1796267235/u: failed(0) metadata(0) processed(4) processing(0) registry(0)
+   keeper /s3queue/rb-1796267235/o: failed(0) metadata(0) processed(0) processing(0) registry(0)
+   tables: do_ du mo mu qo qu
+   errors S3Queue/Keeper in log: 0
+   SHOW CREATE qu after upgrade: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/rb-1796267235/u\'
+=== stage 3: roll back to 24.3.5.46 (same volume), ingest f5
+-- after rollback: 24.3.5.46
+   du rows: 5  distinct ids: 5  ids: [1,2,3,4,5]
+   do_ rows: 5  distinct ids: 5  ids: [11,12,13,14,15]
+   keeper /s3queue/rb-1796267235/u: failed(0) metadata(0) processed(5) processing(0) registry(0)
+   keeper /s3queue/rb-1796267235/o: failed(0) metadata(0) processed(0) processing(0) registry(0)
+   tables: do_ du mo mu qo qu
+   errors S3Queue/Keeper in log: 0
+   S3Queue errors after rollback (last 5):
+=== expected if rollback is clean: du ids [1,2,3,4,5], do_ ids [11,12,13,14,15], no duplicates

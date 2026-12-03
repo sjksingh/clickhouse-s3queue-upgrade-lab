@@ -1,0 +1,99 @@
+=== 24.3.5.46 24.3.5.46
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266487-24-3-5-46\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              1 child(ren)
+      1271063519437874295	{"file_path":"probe-1796266487-24-3-5-46\\/f1.csv","last_exception":"","last_processed_timestamp":1796266493,"processing_id":"","retries":0}
+   processing             0 child(ren)
+-- attempts in s3queue_log over 60 s: 0 ; statuses: []
+-- target rows: 0
+=== 24.5.8.10 24.5.8.10
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266555-24-5-8-10\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              1 child(ren)
+      5729476192650725255	{"file_path":"probe-1796266555-24-5-8-10\\/f1.csv","last_exception":"","last_processed_timestamp":1796266561,"processing_id":"","retries":0}
+   processing             0 child(ren)
+-- attempts in s3queue_log over 60 s: 0 ; statuses: []
+-- target rows: 0
+=== 24.6.1.4423 24.6.1.4423
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266623-24-6-1-4423\', s3queue_loading_retries = 2, s3queue_processing_threads_num = 16
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             2 child(ren)
+      14201129061209282525_processing_id	{"hostname":"12220829a3e9","processor_id":"eramqoppoi"}
+      14201129061209282525	{"file_path":"probe-1796266623-24-6-1-4423\\/f1.csv","last_exception":"","last_processed_timestamp":1796266627,"processing_id":"eramqoppoi","retries":0
+-- attempts in s3queue_log over 60 s: 0 ; statuses: []
+-- target rows: 0
+=== 24.8.14.39 24.8.14.39
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266689-24-8-14-39\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             2 child(ren)
+      12307560429619627818_processing_id	{"hostname":"622b4c71157d","processor_id":"srhjqrcmvg"}
+      12307560429619627818	{"file_path":"probe-1796266689-24-8-14-39\\/f1.csv","last_exception":"","last_processed_timestamp":1796266695,"processing_id":"srhjqrcmvg","retries":0}
+-- attempts in s3queue_log over 60 s: 1 ; statuses: ['Failed']
+-- target rows: 0
+=== 24.12.6.70 24.12.6.70
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266757-24-12-6-70\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             2 child(ren)
+      4698749488184281037_processing_id	{"hostname":"5431f031f2d9","processor_id":"tejcxtevbq"}
+      4698749488184281037	{"file_path":"probe-1796266757-24-12-6-70\\/f1.csv","last_exception":"","last_processed_timestamp":1796266764,"processing_id":"tejcxtevbq","retries":0}
+   registry               0 child(ren)
+-- attempts in s3queue_log over 60 s: 1 ; statuses: ['Failed']
+-- target rows: 0
+=== 25.1.8.25 25.1.8.25
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266828-25-1-8-25\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             0 child(ren)
+   registry               1 child(ren)
+      198562190639924611250317842466188809619	0 f78f026ec144 a47a452f-3af3-4b01-bfaa-2a4c17adfba5 
+-- attempts in s3queue_log over 60 s: 60 ; statuses: ['Failed','Failed','Failed']
+-- target rows: 0
+=== 25.2.2.39 25.2.2.39
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266897-25-2-2-39\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 0 child(ren)
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             0 child(ren)
+   registry               1 child(ren)
+      219135578723561394285329048519955958252	0 3b5a9af3dd7a a3440c8b-ca31-4e9a-ba32-946aae572e29 
+-- attempts in s3queue_log over 60 s: 61 ; statuses: ['Failed','Failed','Failed']
+-- target rows: 0
+=== 25.3.14.14 25.3.14.14
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796266965-25-3-14-14\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 1 child(ren)
+      5630257621786574334	{"file_path":"probe-1796266965-25-3-14-14\\/f1.csv","last_exception":"Code: 395. DB::Exception: c3 boom: while executing \'FUNCTION throwIf(equals(__tab
+   metadata               0 child(ren)
+   processed              0 child(ren)
+   processing             0 child(ren)
+   registry               0 child(ren)
+-- attempts in s3queue_log over 60 s: 3 ; statuses: ['Failed','Failed','Failed']
+-- target rows: 0
+=== 25.8.33.6 25.8.33.6
+   effective settings: SETTINGS mode = \'unordered\', keeper_path = \'/s3queue/probe-1796267034-25-8-33-6\', s3queue_loading_retries = 2
+-- keeper subtree (path / name / value)
+   failed                 1 child(ren)
+      4347657247650612588	{"file_path":"probe-1796267034-25-8-33-6\\/f1.csv","last_exception":"Code: 395. DB::Exception: c3 boom: while executing \'FUNCTION throwIf(equals(__tabl
+   metadata               0 child(ren)
+   persistent_processing  0 child(ren)
+   processed              0 child(ren)
+   processing             0 child(ren)
+   registry               0 child(ren)
+-- attempts in s3queue_log over 60 s: 3 ; statuses: ['Failed','Failed','Failed']
+-- target rows: 0

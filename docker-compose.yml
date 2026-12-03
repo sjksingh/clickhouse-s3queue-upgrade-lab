@@ -1,0 +1,29 @@
+# S3Queue upgrade lab: S3-compatible storage plus a ClickHouse 24.3 "writer" that puts test files in the bucket.
+# Every script starts the ClickHouse version under test itself (stock images, tags pinned), single node with an
+# embedded Keeper (scripts/config/keeper.xml). Demo credentials only. No published ports.
+services:
+  # S3-compatible storage. MinIO no longer publishes community Docker images, so SeaweedFS stands in for S3.
+  s3:
+    image: chrislusf/seaweedfs:3.85
+    init: true
+    mem_limit: 1g
+    command: ["server", "-dir=/data", "-s3", "-s3.port=8333"]
+  ch243:
+    image: clickhouse/clickhouse-server:24.3.5.46
+    init: true
+    mem_limit: 2g
+    cpus: 1
+    ulimits: {nofile: {soft: 262144, hard: 262144}}
+    volumes:
+      - ./scripts/config/keeper.xml:/etc/clickhouse-server/config.d/keeper.xml:ro
+    environment:
+      CLICKHOUSE_USER: lab
+      CLICKHOUSE_PASSWORD: lab
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    depends_on: [s3]
+    # `docker compose up --wait` returns only when this passes: the scripts write their test files through ch243
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "lab", "--password", "lab", "-q", "SELECT 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 40

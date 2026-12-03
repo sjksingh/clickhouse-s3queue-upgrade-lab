@@ -1,0 +1,19 @@
+=== 1. on 24.3.5.46: ingest f1 f2, s3queue_log enabled (config/keeper.xml)
+   on 24.3.5.46:
+        ┌─name────────┬─total_rows─┬─columns─┐
+     1. │ s3queue_log │          2 │      13 │
+        └─────────────┴────────────┴─────────┘
+=== 2. upgrade to 25.3.14.14, no new files yet
+   on 25.3.14.14 right after startup:
+        ┌─name────────┬─total_rows─┬─columns─┐
+     1. │ s3queue_log │          2 │      13 │
+        └─────────────┴────────────┴─────────┘
+=== 3. one new file f3 on 25.3.14.14
+   on 25.3.14.14 after the first new log entry:
+        ┌─name──────────┬─total_rows─┬─columns─┐
+     1. │ s3queue_log   │          1 │      12 │
+     2. │ s3queue_log_0 │          2 │      13 │
+        └───────────────┴────────────┴─────────┘
+   rows in s3queue_log now: [('Processed','log-1796267184/f3.csv')]
+   rows in s3queue_log_0 (24.3 history): [('Processed','log-1796267184/f1.csv'),('Processed','log-1796267184/f2.csv')]
+=== expected: after step 3, s3queue_log holds only f3; the 24.3 history (f1, f2) is in s3queue_log_0
