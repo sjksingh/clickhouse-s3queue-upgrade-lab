@@ -1,7 +1,7 @@
 # clickhouse-s3queue-upgrade-lab
 
 What changes for **ClickHouse S3Queue** pipelines between **24.3 and 25.3**, shown on stock images, one script per claim.
-Companion repo to the Medium post **ClickHouse S3Queue, 24.3 to 25.3: two silent changes, a rollback trap, and how we proved nothing was lost** (link added after publishing).
+Companion repo to the Medium post [**ClickHouse S3Queue, 24.3 to 25.3: two silent changes, a rollback trap, and how we proved nothing was lost**](https://medium.com/@sjksingh/clickhouse-s3queue-24-3-6a8d865ade6d).
 
 ![What changes between 24.3 and 25.3, by version](graphics/04-version-strip.png)
 
